@@ -1,0 +1,42 @@
+Windows 볼륨에 대한 폴더 경로의 목록입니다.
+볼륨 일련 번호는 0891-8832입니다.
+C:.
+│  structure.txt
+│  
+├─java
+│  └─sanghoon
+│      └─study
+│          └─demo
+│              │  DemoApplication.java
+│              │  
+│              ├─api
+│              │  │  APIResponse.java
+│              │  │  
+│              │  ├─controller
+│              │  │      AccountController.java
+│              │  │      
+│              │  └─service
+│              │      │  AccountService.java
+│              │      │  
+│              │      ├─request
+│              │      │      AccountGenerationRequest.java
+│              │      │      
+│              │      └─response
+│              │              AccountResponse.java
+│              │              
+│              ├─crypto
+│              │  └─converter
+│              │          BaseEncryptConverter.java
+│              │          
+│              └─domain
+│                  │  Account.java
+│                  │  BaseEntity.java
+│                  │  
+│                  └─repository
+│                          AccountRepository.java
+│                          
+└─resources
+    │  application.properties
+    │  
+    ├─static
+    └─templates

@@ -5,7 +5,10 @@ import lombok.AccessLevel;
 import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
+import org.springframework.beans.factory.annotation.Autowired;
+import sanghoon.study.demo.crypto.core.PhoneNumberHashService;
 import sanghoon.study.demo.domain.Account;
+import sanghoon.study.demo.domain.repository.AccountRepository;
 
 @Getter
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
@@ -25,14 +28,5 @@ public class AccountGenerationRequest {
         this.userName = userName;
         this.sex = sex;
         this.age = age;
-    }
-
-    public Account toEntity(){
-        return Account.builder()
-                .phoneNumber(phoneNumber)
-                .userName(userName)
-                .sex(sex)
-                .age(age)
-                .build();
     }
 }

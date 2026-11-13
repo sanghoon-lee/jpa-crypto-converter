@@ -42,12 +42,13 @@ public class AesGcmCryptoEngine implements CryptoEngine{
 
             byte[] cipherBytes = cipher.doFinal(plainText.getBytes(StandardCharsets.UTF_8));
 
-            // iv + cipherBytes 합쳐서 저장하여 나중에 iv가 변경되더라도 복호화가 가능하게 함
+            // 복호화에 필요한 IV를 암호문 및 인증 태그와 함께 저장
             byte[] out = new byte[iv.length + cipherBytes.length];
             System.arraycopy(iv, 0, out, 0, iv.length);
             System.arraycopy(cipherBytes, 0, out, iv.length, cipherBytes.length);
 
-            // 암호문에 PREFIX로 키 버전(예:v1)을 붙이면 키 버전도 구분할 수 있음.
+            // IV와 암호화 결과를 Base64로 인코딩하여 반환
+            // 향후 키 교체를 지원하려면 키 버전 식별자를 추가할 수 있음
             return Base64.getEncoder().encodeToString(out);
         } catch(Exception e){
             throw new CryptoException("Failed to encrypt",e);

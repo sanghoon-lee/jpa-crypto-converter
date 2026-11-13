@@ -6,11 +6,11 @@ import sanghoon.study.demo.crypto.core.CryptoEngine;
 import sanghoon.study.demo.crypto.exception.CryptoException;
 
 @RequiredArgsConstructor
-public abstract class BaseEncryptConverter<T> implements AttributeConverter<String, String> {
+public abstract class BaseEncryptConverter<T> implements AttributeConverter<T, String> {
     protected final CryptoEngine cryptoEngine;
 
     @Override
-    public String convertToDatabaseColumn(String attribute) {
+    public String convertToDatabaseColumn(T attribute) {
         if (attribute == null) {
             return null;
         }
@@ -23,7 +23,7 @@ public abstract class BaseEncryptConverter<T> implements AttributeConverter<Stri
     }
 
     @Override
-    public String convertToEntityAttribute(String dbData) {
+    public T convertToEntityAttribute(String dbData) {
         if (dbData == null) {
             return null;
         }
@@ -36,8 +36,8 @@ public abstract class BaseEncryptConverter<T> implements AttributeConverter<Stri
         }
     }
 
-    protected abstract String convertToString(String attribute);
+    protected abstract String convertToString(T attribute);
 
-    protected abstract String convertToAttribute(String decrypted);
+    protected abstract T convertToAttribute(String decrypted);
 }
 
